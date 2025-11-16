@@ -1,0 +1,18 @@
+{% extends 'app/base.html' %}
+{% block title %}Carrito - MueblesPremium{% endblock %}
+{% block content %}
+<h2 class="mb-4">🛍 Tu carrito</h2>
+{% if carrito %}
+  <ul class="list-group mb-3">
+    {% for item in carrito %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Producto ID: {{ item }}
+        <span class="badge bg-success">Simulación</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="#" class="btn btn-primary">Finalizar compra</a>
+{% else %}
+  <p>No tienes productos en el carrito.</p>
+{% endif %}
+{% endblock %}

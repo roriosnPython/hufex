@@ -1,0 +1,60 @@
+{% extends 'app/base.html' %}
+{% block title %}Subir nuevo post{% endblock %}
+{% block content %}
+<div class="container py-5" data-aos="fade-up">
+  <div class="card shadow-lg border-0 mx-auto" style="max-width: 650px; border-radius: 15px;">
+    <div class="card-header text-center text-white" style="background-color: #c65a00; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+      <h3 class="mb-0">📤 Subir nuevo producto</h3>
+    </div>
+    <div class="card-body p-4" style="background-color: #fff;">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark">Título del producto</label>
+          <input type="text" class="form-control form-control-lg" placeholder="Ej: Sofá Aurora en cuero natural">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark">Descripción</label>
+          <textarea class="form-control form-control-lg" rows="4" placeholder="Describe tu producto..."></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold text-dark">Precio</label>
+            <input type="number" class="form-control form-control-lg" placeholder="Ej: 1890000">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold text-dark">Ubicación</label>
+            <input type="text" class="form-control form-control-lg" placeholder="Ej: Santiago, Chile">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark">Imagen del producto</label>
+          <input type="file" class="form-control form-control-lg">
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-lg px-5" style="background-color: #c65a00; color: #fff; border-radius: 50px;">
+            Publicar producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background-color: #f9f9f9;
+  }
+  .form-control:focus {
+    border-color: #c65a00;
+    box-shadow: 0 0 0 0.2rem rgba(198, 90, 0, 0.25);
+  }
+  .btn:hover {
+    background-color: #ff7b00 !important;
+  }
+</style>
+{% endblock %}
